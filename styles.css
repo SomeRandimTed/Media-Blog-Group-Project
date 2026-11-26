@@ -1,0 +1,21 @@
+#MainPosts{
+    border: 1px solid;
+    height: 35px;
+}
+
+#title{
+    border: 1px solid;
+    width: 80%;
+}
+#author{
+    border: 1px solid;
+    width: 50px;
+}
+#time{
+    border: 1px solid;
+    width: 5%;
+}
+
+
+
+
