@@ -37,9 +37,26 @@ include"paginationHelpers.php";
         </form>
         ";
     }
-    ?>
     
-    <?php                               //Shows all posts
+    //Whenever user clicks on next page button it sends Get request,
+    //so if Get request was send it renders posts for specific page
+    //otherwise it goes to else block and displays default data
+    if(isset($_GET['pageNum'])){
+        $pageNum = $_GET['pageNum'];
+        $firstRow = (($pageNum-1)*10)+1; //index of first row in each page, maps each sql row to index based on page
+        $lastRow = ($firstRow) + 10;    //index of last row in each page
+
+        $query = "SELECT users.username, threads.title, threads.content,threads.created_at, threads.user_id, threads.id
+        FROM users JOIN threads ON users.id = threads.user_id
+        WHERE threads.id >= $firstRow AND threads.id <= $lastRow";  //returns rows in domain based on chosen page
+        
+        renderPosts($conn, $query);
+        
+        renderPageBtns($conn);
+    }
+
+    else{
+                                   //Shows all posts
         $query = 'SELECT users.username, threads.title, threads.content, threads.created_at, threads.user_id 
         FROM users JOIN threads ON users.id = threads.user_id'; //query, join username to threads table
               
@@ -52,35 +69,12 @@ include"paginationHelpers.php";
        
         $pagesAmount = ceil(mysqli_num_rows($result) / 10); //ceil() rounds float to bigger int
         
-        //Need it to make all table rows allign with each other
-        echo"
-                <center> 
-                    <table id='MainPosts'>
-            ";
-
-        while ($row = mysqli_fetch_assoc($result)) { //fetches row by row from 
-            if ($postPerPage < 10) {
-                echo "
-                        <tr>
-                        <td id='author'>" . $row['username'] . "</td> <td id='title'>" . $row['title'] . "</td> <td id='time'>" . $row['created_at'] . "</td>
-                        </tr>
-                ";
-
-            }
-            else{
-                break;
-            }
-            $postPerPage++;
-        }
-        echo "
-                </table>
-                </center>
-                ";
+        renderPosts($conn, $query);
 
         
         
         renderPageBtns($conn);
-
+    }
     ?>
     
     
