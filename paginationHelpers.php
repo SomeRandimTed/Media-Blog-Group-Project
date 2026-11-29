@@ -1,7 +1,8 @@
 <?php
-function renderPosts($conn, $query){
+function renderPosts($conn, $query){ //displays posts based on particular section
+    
     $result = mysqli_query($conn, $query);      //creating object $result
-        
+    
         
         $postPerPage = 0;
           
@@ -29,31 +30,35 @@ function renderPosts($conn, $query){
                 </table>
                 </center>
         ";
+        
 }
 
-function renderPageBtns($conn){
-    $query = "SELECT id FROM threads";
+function renderPageBtns($conn, $section){   //calculates how many buttons need to be rendered based on amount of rows in particular section and renders buttons so user can go to the next page
+    $query = "SELECT threads.id, threads.section_id, sections.id, sections.section FROM threads
+              JOIN sections ON threads.section_id = sections.id
+              WHERE sections.section = '$section'
+    ";
 
     $rows = mysqli_num_rows(mysqli_query($conn, $query));
+
+    $pagesAmount = ceil($rows / 10);
+
     
-    $pagesAmount = ceil($rows / 10); 
-        echo"<table><tr>";
-        for($i = 1; $i <= $pagesAmount; $i++){
-            echo "
-            <form method='get' action='main.php?i=$i'>
-            ";
-            echo "
-                <button name=pageNum value='$i'>".$i."</button>
-            ";
-            echo "
-            </form>
-            ";
-        }
-        echo "</tr></table>";
-        // $i=2;
-        // echo"<form action='page2.php' method='GET'>
-        //         <button name='i' value='$i'>$i</button>
-        //     </form>
-        //     ";
+    echo"section is ". $section;
+    echo"<table><tr>";
+    for($i = 1; $i <= $pagesAmount; $i++){
+        echo "
+        <form method='get' action='main.php?section=$section&i=$i'>
+        ";
+        echo "
+            <input type='hidden' name='section' value='$section'> 
+            <button name=pageNum value='$i'>".$i."</button>
+        ";
+        echo "
+        </form>
+        ";
+    }
+    echo "</tr></table>";
+    
 }
 ?>

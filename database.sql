@@ -8,15 +8,25 @@ CREATE TABLE users (
     created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
 );
 
+CREATE TABLE sections(
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    section VARCHAR(50)
+);
+
+
+
 CREATE TABLE threads (
     id INT AUTO_INCREMENT PRIMARY KEY,
+    section_id INT NOT NULL,
     user_id INT NOT NULL,
     title VARCHAR(150) NOT NULL,
     content TEXT NOT NULL,
     reference_url VARCHAR(255),
     created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
-    FOREIGN KEY (user_id) REFERENCES users(id)
+    FOREIGN KEY (user_id) REFERENCES users(id),
+    FOREIGN KEY (section_id) REFERENCES sections(id)
 );
+
 
 CREATE TABLE comments (
     id INT AUTO_INCREMENT PRIMARY KEY,
