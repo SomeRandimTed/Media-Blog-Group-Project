@@ -72,11 +72,6 @@
 
         <br><br>
 
-        <label>Reference URL (optional):</label>
-        <input type="url" name="reference_url">
-
-        <br><br>
-
         <button type="submit">Publish Post</button>
 
     </form>
