@@ -1,3 +1,4 @@
+
 <?php
 
 session_start();
@@ -15,7 +16,6 @@ if ($_SERVER["REQUEST_METHOD"] != "POST") {
 
 $title = trim($_POST['title'] ?? '');
 $content = trim($_POST['content'] ?? '');
-$reference_url = trim($_POST['reference_url'] ?? '');
 
 if ($title == '' || $content == '') {
     die("Title and content are required.");
@@ -27,12 +27,11 @@ $user_id = (int) $_SESSION['user_id'];
 // Protect user-submitted data
 $title = mysqli_real_escape_string($conn, $title);
 $content = mysqli_real_escape_string($conn, $content);
-$reference_url = mysqli_real_escape_string($conn, $reference_url);
 
 // put the post into database
 $sql = "INSERT INTO threads
-        (user_id, title, content, reference_url)
-        VALUES ('$user_id', '$title', '$content', '$reference_url')";
+        (user_id, title, content)
+        VALUES ('$user_id', '$title', '$content')";
 
 ?>
 
