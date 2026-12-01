@@ -16,7 +16,7 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
         if (password_verify($password, $row['password'])) {
             $_SESSION['user_id'] = $row['id'];
             $_SESSION['username'] = $row['username'];
-            header("Location: profile.php");
+            header("Location: main.php");
             exit();
         } else {
             $error_message = "Invalid password.";
@@ -27,25 +27,41 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
 }
 ?>
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
-    <title>Login</title>
+    <meta charset="UTF-8">
+    <title>Login - The Otter Side</title>
+    <link rel="icon" type="image/svg+xml" href="images/otter_logo.svg">
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
-    <form method="POST" action="login.php">
-        <h2>Login</h2>
-        
-        <?php if ($error_message !== ""): ?>
-            <p style="color: red;"><?php echo $error_message; ?></p>
-        <?php endif; ?>
 
-        <input type="text" name="user_input" placeholder="Email or Username" required>
-        <input type="password" name="password" placeholder="Password" required>
-        <button type="submit">Log In</button>
-        
-        <p>Don't have an account? <a href="register.php">Create one</a></p>
-        <p>Just browsing? <a href="index.php">Continue as Guest</a></p>
-    </form>
+    <main class="auth-container">
+        <div class="auth-card">
+            <div class="auth-header">
+                <img src="images/otter_logo.svg" alt="The Otter Side Logo" class="auth-logo">
+                <h2>Login</h2>
+            </div>
+
+            <?php if ($error_message !== ""): ?>
+                <p class="msg-error"><?php echo $error_message; ?></p>
+            <?php endif; ?>
+
+            <form method="POST" action="login.php" class="auth-form">
+                <label for="user_input">Email or Username</label>
+                <input type="text" id="user_input" name="user_input" placeholder="Email or Username" required>
+
+                <label for="password">Password</label>
+                <input type="password" id="password" name="password" placeholder="Password" required>
+
+                <button type="submit" class="btn-primary">Log In</button>
+            </form>
+
+            <div class="auth-links">
+                <p>Don't have an account? <a href="register.php">Create one</a></p>
+                <p>Just browsing? <a href="main.php">Continue as Guest</a></p>
+            </div>
+        </div>
+    </main>
 </body>
 </html>
