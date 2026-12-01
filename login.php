@@ -16,7 +16,7 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
         if (password_verify($password, $row['password'])) {
             $_SESSION['user_id'] = $row['id'];
             $_SESSION['username'] = $row['username'];
-            header("Location: main.php");
+            header("Location: home.php");
             exit();
         } else {
             $error_message = "Invalid password.";
@@ -59,7 +59,7 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
 
             <div class="auth-links">
                 <p>Don't have an account? <a href="register.php">Create one</a></p>
-                <p>Just browsing? <a href="main.php">Continue as Guest</a></p>
+                <p>Just browsing? <a href="home.php">Continue as Guest</a></p>
             </div>
         </div>
     </main>
