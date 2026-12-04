@@ -1,6 +1,43 @@
-#MainPosts{
-    border: 1px solid;
-    height: 35px;
+.main-layout {
+    width: 90%;
+    margin: 0 auto;
+    border-spacing: 16px 0;
+}
+.sections-panel {
+    width: 150px;
+    background-color: #1e1e1e;
+    border: 1px solid #333333;
+    border-radius: 5px;
+    padding: 12px;
+}
+.sections-list {
+    width: 100%;
+    border-collapse: separate;
+    border-spacing: 0 6px;
+}
+.section-link {
+    padding: 0;
+    border: 1px solid #333333;
+    border-radius: 4px;
+}
+.section-link a {
+    display: block;
+    padding: 10px 12px;
+    color: #e0e3e8;
+}
+.posts-panel {
+    background-color: #1e1e1e;
+    border: 1px solid #333333;
+    border-radius: 5px;
+    padding: 16px;
+}
+#MainPosts {
+    width: 100%;
+    background-color: #1e1e1e;
+}
+#MainPosts .thread-row #title a{
+    color: #e0e3e8;
+    font-size: 13px;
 }
 
 #title{
@@ -10,12 +47,25 @@
 #author{
     border: 1px solid;
     width: 50px;
+    border-top-left-radius: 5px;
+    border-bottom-left-radius: 5px;
 }
 #time{
     border: 1px solid;
     width: 5%;
+    border-top-right-radius: 5px;
+    border-bottom-right-radius: 5px;
 }
 
-
+.renderButtons button {
+    background-color: #4ea8de;
+    color: #121212;
+    border: 1px solid;
+    border-radius: 2px;
+    padding: 6px 12px;
+    font-size: 13px;
+    font-weight: bold;
+    cursor: pointer;
+}
 
 

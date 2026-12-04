@@ -9,21 +9,24 @@ require_once __DIR__ . '/db_connect.php';
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Document</title>
     <link rel="stylesheet" type="text/css" href="styles2.css">
+    <link rel="stylesheet" type="text/css" href="style.css">
 </head>
 <body>
-    <h1>Subpage with different sections</h1>
     <?php
+    include "navbar.php";
     $query = "SELECT * FROM sections"; 
     $result = mysqli_query($conn, $query);
     
     echo"
-    <center>
+    <main class='container'>
+    <section class='threads-section'>
+    <h3>Sections</h3>
     <table>";
     while($row = mysqli_fetch_assoc($result)){
         $index = $row['section']; 
         echo"
         <tr>
-        <td name='section' value=$index>
+        <td class='thread-card' name='section' value=$index>
         <a href='main.php?section=$index'>
         ".$index."
         </a>
@@ -33,7 +36,8 @@ require_once __DIR__ . '/db_connect.php';
     }
     echo"
     </table>
-    </center>
+    </section>
+    </main>
     ";
     ?>
 </body>
