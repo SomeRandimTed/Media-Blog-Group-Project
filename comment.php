@@ -91,7 +91,7 @@ if (!is_numeric($thread_id) || $thread_id < 1) {
         <br><br>
 
         <input type="hidden" name="thread_id"
-               value="<?php echo htmlspecialchars($thread_id); ?>">
+               value="<?php echo $thread_id; ?>">
 
         <button type="submit">Post Comment</button>
 
