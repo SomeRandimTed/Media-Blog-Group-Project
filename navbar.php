@@ -5,11 +5,17 @@ if (session_status() === PHP_SESSION_NONE) {
 ?>
 <header class="navbar">
     <div class="nav-left">
-        <a href="main.php" class="nav-brand">
+        <a href="home.php" class="nav-brand">
             <img src="images/otter_logo.svg" alt="The Otter Side Logo" class="nav-logo">
         </a>
         <a href="home.php" class="nav-link">Home</a>
     </div>
+
+    <form action="profile.php" method="GET" class="nav-search">
+        <input type="text" name="user" placeholder="Search user..." required>
+        <button type="submit">Search</button>
+    </form>
+
     <div class="nav-right">
         <?php if (isset($_SESSION['user_id'])): ?>
             <a href="profile.php" class="nav-link"><?php echo htmlspecialchars($_SESSION['username']); ?></a>
