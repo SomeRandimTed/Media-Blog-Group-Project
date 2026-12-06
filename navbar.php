@@ -9,6 +9,10 @@ if (session_status() === PHP_SESSION_NONE) {
             <img src="images/otter_logo.svg" alt="The Otter Side Logo" class="nav-logo">
         </a>
         <a href="home.php" class="nav-link">Home</a>
+        <a href="otter_ai.php" class="nav-link">Ask Otter</a>
+        <?php if (isset($_SESSION['user_id'])): ?>
+            <a href="create_thread.php" class="nav-btn">+ New Post</a>
+        <?php endif; ?>
     </div>
 
     <form action="profile.php" method="GET" class="nav-search">
