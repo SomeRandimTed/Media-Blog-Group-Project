@@ -93,7 +93,7 @@ include"paginationHelpers.php";
         else{
             
             //Shows all posts for particular section if user didn't go to the next page yet
-            $query = "SELECT users.username, sections.section, sections.id, threads.section_id, threads.title, threads.content, threads.created_at, threads.user_id 
+            $query = "SELECT users.username, sections.section, threads.id, threads.section_id, threads.title, threads.content, threads.created_at, threads.user_id 
             FROM users JOIN threads ON users.id = threads.user_id
             JOIN sections ON threads.section_id = sections.id
             WHERE sections.section = '$section'

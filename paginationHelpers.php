@@ -16,10 +16,10 @@ function renderPosts($conn, $query){ //displays posts based on particular sectio
             
             if ($postPerPage < 10) {
                 echo "
-                        <tr class='thread-row thread-card'>
-                        <td id='author' class='secondary-text'>" . $row['username'] . "</td> <td id='title'><strong><h4><a href='postSection.php'>" . $row['title'] . "</a></h4></strong></td> <td id='time' class='secondary-text'>" . $row['created_at'] . "</td>
-                        </tr>
-                ";
+        <tr class='thread-row thread-card'>
+        <td id='author' class='secondary-text'><a href='profile.php?user=" . urlencode($row['username']) . "'>" . htmlspecialchars($row['username']) . "</a></td> <td id='title'><strong><h4><a href='postSection.php?id=" . (int)$row['id'] . "'>" . htmlspecialchars($row['title']) . "</a></h4></strong></td> <td id='time' class='secondary-text'>" . htmlspecialchars($row['created_at']) . "</td>
+        </tr>
+";
             }
             else{
                 break;
