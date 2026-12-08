@@ -23,7 +23,8 @@ include"paginationHelpers.php";
     <table class='main-layout'>
     <tr>
     <td class='sections-panel' style='vertical-align:top'>
-    <table class='sections-list'>";
+    <table class='sections-list'>
+    ";
     $query = "SELECT * FROM sections";
     $result = mysqli_query($conn, $query);
     while($row = mysqli_fetch_assoc($result)){
@@ -44,14 +45,8 @@ include"paginationHelpers.php";
     <td class='posts-panel' style='vertical-align:top'>
     ";
 
-    //TODO add basic search bar, use php to search data on website.
-    //Add filters such as show posts by date asc/desc
-
-
     if(isset($_GET['section'])){ 
 
-        //FIXED whole block didn't work after I choose page because section wasn't send from first renderPageBtns
-        //Solution: I send section as an argument to renderPageBtns
         $section = $_GET['section'];
         
         

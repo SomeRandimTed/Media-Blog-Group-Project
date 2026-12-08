@@ -2,7 +2,18 @@
 function renderPosts($conn, $query){ //displays posts based on particular section
     
     $result = mysqli_query($conn, $query);      //creating object $result
-    
+
+    if(mysqli_num_rows($result) == 0){
+        echo " <center>
+                    <table id='MainPosts' style='width:100%'>
+                    <tr class='thread-row thread-card'>
+                        <td colspan='3' id='title' class='secondary-text' style='text-align:center;'>No posts have been made in this section yet.</td>
+                    </tr>
+                    </table>
+                </center>"
+                ;
+    }
+    else{
         
         $postPerPage = 0;
           
@@ -15,11 +26,16 @@ function renderPosts($conn, $query){ //displays posts based on particular sectio
             //each call of mysqli_fetch_assoc() reads Next row from database as an associative array
             
             if ($postPerPage < 10) {
-                echo "
-        <tr class='thread-row thread-card'>
-        <td id='author' class='secondary-text'><a href='profile.php?user=" . urlencode($row['username']) . "'>" . htmlspecialchars($row['username']) . "</a></td> <td id='title'><strong><h4><a href='postSection.php?id=" . (int)$row['id'] . "'>" . htmlspecialchars($row['title']) . "</a></h4></strong></td> <td id='time' class='secondary-text'>" . htmlspecialchars($row['created_at']) . "</td>
-        </tr>
-";
+            $username = $row['username'];
+            $id = $row['id'];
+            $title = $row['title'];
+            echo "
+                        <tr class='thread-row thread-card'>
+                        <td id='author' class='secondary-text'><a href='profile.php?user=$username'>" . $username . 
+                        "</td> <td id='title'><strong><h4><a href='postSection.php?id=$id'>" . $title . 
+                        "</a></h4></strong></td> <td id='time' class='secondary-text'>" . $row['created_at'] . "</td>
+                        </tr>
+                ";
             }
             else{
                 break;
@@ -30,32 +46,22 @@ function renderPosts($conn, $query){ //displays posts based on particular sectio
                 </center>
                 <br>
         ";
-        
+    }
 }
 
 
-
-
-//TODO user can go to the Next page, but previous page dispears and he can't travel on pages before,
-//also starting from page 12 buttons start to disapear.
-//make it display very first page as default.
-//make arrows to go to the Next and previous pages.
-//make fixed amount of b uttons so buttons doesn't disapear
-
-//button 11 dispaeres on page 12, because it doesn't render previous button, since we're alway increasing $startDomain
-//solution memorise previous index of button and render anyway
-
-//to be able to go to previous page we have to memorise previous page and when user clicks arrowBack it should move to previous page
-
+ //calculates how many buttons need to be rendered based on amount of rows in particular section and renders buttons so user can go to the Next page
 //Depending on $start page it creates lower and upper limit to generate buttons only within this limit
-function renderPageBtns($conn, $section, $startDomain){   //calculates how many buttons need to be rendered based on amount of rows in particular section and renders buttons so user can go to the Next page
+function renderPageBtns($conn, $section, $startDomain){  
     $query = "SELECT threads.id, threads.section_id, sections.id, sections.section FROM threads
               JOIN sections ON threads.section_id = sections.id
               WHERE sections.section = '$section'
     ";
-    
 
     $rows = mysqli_num_rows(mysqli_query($conn, $query));
+    if($rows == 0){
+        return;
+    }
 
     $totalPagesAmount = ceil($rows / 10); //last page == $totalPagesAmount
 
@@ -93,11 +99,8 @@ function renderPageBtns($conn, $section, $startDomain){   //calculates how many 
             ";
         }
         for($i = $startDomain; $i <=$endDomain; $i++){ 
-            //Render first 3n pages button than "..." and a last n page button as user scroll pages moves forward by index
-            //When user clicks on button I send an index to the Next section which I can use
-
-            //refference https://www.airliners.net/forum/viewforum.php?f=3&sid=643c5a02056d332bf8afee7d06b0cec6&start=200
-            //send to this function current page, create some kind of domain on start page, endpage, lastpage
+            //Render first 3n pages button than and a last n page button as user scroll pages moves forward by index
+        
             if($i < $totalPagesAmount){
                 echo "
                 <form method='get' action='main.php?section=$section&pageNum=$i'>
@@ -139,37 +142,7 @@ function renderPageBtns($conn, $section, $startDomain){   //calculates how many 
         </div>
         </center>
         ";
-    
-    
-    // echo"
-    // <center>
-    // <div class='renderButtons'>
-    // <table><tr>";
-    // for($i = 1; $i <= $totalPagesAmount; $i++){ 
-    //     //Render first 3n pages button than "..." and a last n page button as user scroll pages moves forward by index
-    //     //When user clicks on button I send an index to the Next section which I can use
-
-    //     //refference https://www.airliners.net/forum/viewforum.php?f=3&sid=643c5a02056d332bf8afee7d06b0cec6&start=200
-    //     //send to this function current page, create some kind of domain on start page, endpage, lastpage
-
-    //     echo "
-    //     <form method='get' action='main.php?section=$section&i=$i'>
-    //     ";
-    //     echo "
-    //         <input type='hidden' name='section' value='$section'> 
-    //         <button name=pageNum value='$i'>".$i."</button>
-    //     ";
-    //     echo "
-    //     </form>
-    //     ";
-    // }
-    // echo "</tr></table>
-    // </dir>
-    // </center>
-    // ";
-    
 }
-
 
 
 
