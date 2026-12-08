@@ -32,7 +32,7 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
 
     if ($user_prompt === '') {
         $error_message = "Please enter a topic or question first.";
-    } elseif (!defined('OPENAI_API_KEY') || OPENAI_API_KEY === '' || OPENAI_API_KEY === 'PEGA_AQUI_TU_API_KEY_DE_OPENAI') {
+    } elseif (!defined('OPENAI_API_KEY') || OPENAI_API_KEY === '' || OPENAI_API_KEY === 'YOUR_OPENAI_API_KEY_HERE') {
         $error_message = "OpenAI API key is not configured in config.php.";
     } else {
         $system_instruction = "You are Otter AI, the helpful mascot assistant for 'The Otter Side', a discussion forum. Help the user brainstorm post ideas, titles, or short background info for the '{$selected_section}' section. Keep answers clear, concise, and ready to inspire a forum post.";
