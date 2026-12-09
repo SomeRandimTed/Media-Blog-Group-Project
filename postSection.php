@@ -1,6 +1,7 @@
 <?php
 session_start();
 require_once 'db_connect.php';
+require_once 'paginationHelpers.php';
 
 $thread_id = 0;
 if (isset($_GET['id'])) {
@@ -136,10 +137,15 @@ $page_title = $thread ? htmlspecialchars($thread['title']) . ' - The Otter Side'
                 <?php endif; ?>
 
                 <?php if (isset($_SESSION['user_id'])): ?>
+                    <!-- EDITED: If section is closed user won't be able to comment on it -->
+                    <?php if (isClosedPost($conn, $thread_id)): ?>
+                    <p>Section is closed.</p>
+                    <?php else: ?>
                     <form method="POST" action="postSection.php?id=<?php echo $thread_id; ?>" class="comment-form">
-                        <textarea name="content" rows="4" placeholder="Write your reply..." required></textarea>
-                        <button type="submit" class="btn-primary">Post Comment</button>
+                    <textarea name="content" rows="4" placeholder="Write your reply..." required></textarea>
+                    <button type="submit" class="btn-primary">Post Comment</button>
                     </form>
+                <?php endif; ?>
                 <?php else: ?>
                     <p class="secondary-text">
                         <a href="login.php">Log in</a> or <a href="register.php">Sign up</a> to leave a comment.

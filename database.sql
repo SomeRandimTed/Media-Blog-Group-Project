@@ -1,9 +1,10 @@
-CREATE DATABASE IF NOT EXISTS ideahub;
-USE ideahub;
+-- CREATE DATABASE IF NOT EXISTS ideahub;
+-- USE ideahub;
 
 CREATE TABLE users (
     id INT AUTO_INCREMENT PRIMARY KEY,
     username VARCHAR(50) NOT NULL UNIQUE,
+    isAdmin BOOLEAN DEFAULT false,
     email VARCHAR(100) NOT NULL UNIQUE,
     password VARCHAR(255) NOT NULL,
     bio TEXT DEFAULT NULL,
@@ -25,6 +26,7 @@ CREATE TABLE threads (
     content TEXT NOT NULL,
     reference_url VARCHAR(255) DEFAULT NULL,
     created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+    isClosed BOOLEAN DEFAULT false,
     FOREIGN KEY (user_id) REFERENCES users(id) ON DELETE CASCADE,
     FOREIGN KEY (section_id) REFERENCES sections(id) ON DELETE CASCADE
 );

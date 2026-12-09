@@ -41,17 +41,19 @@
 }
 
 #title{
-    border: 1px solid;
+    border: 1px solid #333333;
     width: 80%;
+    padding: 16px;
 }
 #author{
-    border: 1px solid;
+    border: 1px solid #333333;
     width: 50px;
     border-top-left-radius: 5px;
     border-bottom-left-radius: 5px;
+    text-align: center;
 }
 #time{
-    border: 1px solid;
+    border: 1px solid #333333;
     width: 5%;
     border-top-right-radius: 5px;
     border-bottom-right-radius: 5px;
