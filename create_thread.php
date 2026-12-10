@@ -1,80 +1,68 @@
+<?php
+session_start();
+require_once __DIR__ . '/db_connect.php';
 
+if (!isset($_SESSION['user_id'])) {
+    header('Location: login.php');
+    exit;
+}
+
+$sections = [];
+$result = mysqli_query($conn, "SELECT section FROM sections ORDER BY id ASC");
+if ($result) {
+    while ($row = mysqli_fetch_assoc($result)) {
+        $sections[] = $row['section'];
+    }
+}
+
+$selectedSection = trim($_GET['section'] ?? '');
+?>
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
-    <title>Create a Post</title>
-
-    <style>
-        body {
-            font-family: Verdana, Arial, sans-serif;
-            background-color:#121212;
-            color: #e4e6eb;
-            margin: 30px;
-        }
-
-        h1 {
-            color: #e4e6eb;
-        }
-
-        form {
-            background-color: #1e1e1e;
-            border: 1px solid #333333;
-            border-radius: 4px;
-            padding: 20px;
-            max-width: 600px;
-        }
-
-        input, textarea {
-            background-color: #121212;
-            color: #e4e6eb;
-            border: 1px solid #333333;
-            border-radius: 4px;
-            padding: 10px;
-            width: 95%;
-            font-family: Verdana, Arial, sans-serif;
-        }
-
-        textarea {
-            min-height: 120px;
-        }
-
-        label {
-            color: #e4e6eb;
-        }
-
-        button {
-            background-color: #4ea8de;
-            color: white;
-            border: none;
-            border-radius: 4px;
-            padding: 10px 15px;
-            cursor: pointer;
-        }
-
-        button:hover {
-            opacity: 0.85;
-        }
-    </style>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Create a Post - The Otter Side</title>
+    <link rel="stylesheet" href="style.css">
 </head>
 <body>
+    <?php include 'navbar.php'; ?>
 
-    <h1>Create a New Post</h1>
+    <main class="container">
+        <div class="ai-card">
+            <h2 style="margin-bottom: 6px;">Create a New Post</h2>
+            <p class="secondary-text" style="margin-bottom: 18px;">Choose a section and share your topic with the community.</p>
 
-    <form action="submit_thread.php" method="POST">
+            <form action="submit_thread.php" method="POST" class="comment-form">
+                <div>
+                    <label for="section">Section</label>
+                    <select id="section" name="section" class="ai-select" required style="margin-top: 6px;">
+                        <option value="" disabled <?php echo $selectedSection === '' ? 'selected' : ''; ?>>Select a section...</option>
+                        <?php foreach ($sections as $sec): ?>
+                            <option value="<?php echo htmlspecialchars($sec); ?>" <?php echo $selectedSection === $sec ? 'selected' : ''; ?>>
+                                <?php echo htmlspecialchars($sec); ?>
+                            </option>
+                        <?php endforeach; ?>
+                    </select>
+                </div>
 
-        <label>Title:</label>
-        <input type="text" name="title" maxlength="150" required>
+                <div>
+                    <label for="thread_title">Title</label>
+                    <input type="text" id="thread_title" name="title" maxlength="150" placeholder="Enter a clear title..." required style="margin-top: 6px;">
+                </div>
 
-        <br><br>
+                <div>
+                    <label for="content">Content</label>
+                    <textarea id="content" name="content" rows="6" placeholder="Write your post here..." required style="margin-top: 6px;"></textarea>
+                </div>
 
-        <label>Content:</label>
-        <textarea name="content" required></textarea>
+                <div>
+                    <button type="submit" class="btn-primary">Publish Post</button>
+                </div>
+            </form>
+        </div>
+    </main>
 
-        <br><br>
-
-        <button type="submit">Publish Post</button>
-
-    </form>
-    <?php include "footer.php"; ?>
+    <?php include 'footer.php'; ?>
 </body>
 </html>
