@@ -1,6 +1,7 @@
 <?php
 session_start();
 require_once 'db_connect.php';
+require_once __DIR__ . '/paginationHelpers.php';
 
 $logged_in_id = isset($_SESSION['user_id']) ? (int)$_SESSION['user_id'] : 0;
 $search_term = isset($_GET['user']) ? trim($_GET['user']) : '';
@@ -66,7 +67,7 @@ $threads_result = null;
 $comments_result = null;
 
 if ($search_term === '') {
-    $user_sql = "SELECT id, username, email, bio, profile_pic, banner_color FROM users WHERE id = $logged_in_id";
+    $user_sql = "SELECT id, username, email, bio, profile_pic, banner_color, isBanned FROM users WHERE id = $logged_in_id";
     $user_result = mysqli_query($conn, $user_sql);
     if ($user_result && mysqli_num_rows($user_result) === 1) {
         $user = mysqli_fetch_assoc($user_result);
@@ -75,13 +76,13 @@ if ($search_term === '') {
     }
 } else {
     $safe_search = mysqli_real_escape_string($conn, $search_term);
-    $exact_sql = "SELECT id, username, email, bio, profile_pic, banner_color FROM users WHERE username = '$safe_search' LIMIT 1";
+    $exact_sql = "SELECT id, username, email, bio, profile_pic, banner_color, isBanned FROM users WHERE username = '$safe_search' LIMIT 1";
     $exact_result = mysqli_query($conn, $exact_sql);
 
     if ($exact_result && mysqli_num_rows($exact_result) === 1) {
         $user = mysqli_fetch_assoc($exact_result);
     } else {
-        $like_sql = "SELECT id, username, email, bio, profile_pic, banner_color FROM users WHERE username LIKE '%$safe_search%' ORDER BY username ASC LIMIT 20";
+        $like_sql = "SELECT id, username, email, bio, profile_pic, banner_color, isBanned FROM users WHERE username LIKE '%$safe_search%' ORDER BY username ASC LIMIT 20";
         $like_result = mysqli_query($conn, $like_sql);
 
         if ($like_result && mysqli_num_rows($like_result) === 1) {
@@ -175,11 +176,41 @@ $page_title = $user ? htmlspecialchars($user['username']) . ' - The Otter Side' 
 
                     <div class="profile-info">
                         <h1><?php echo htmlspecialchars($user['username']); ?></h1>
+                        <!-- TADII EDITED: added ban button in case if user is admin -->
+                        <?php 
+                            if (isset($_SESSION['username']) && isAdmin($conn, $_SESSION['username']) && !$is_own_profile)
+                                // button sends id of the user to the same page,
+                                // so block on line 191-198 can use it to update 
+                                // isBanned to particular id 
+                            echo "<form action='profile.php?user'>
+                                <button class='btn-primary' name='banUser' value='ban'>Ban</button>
+                                <input type='hidden' name='userId' value='$profile_id'>
+                                <input type='hidden' name='user' value='" . htmlspecialchars($user['username']) . "'>
+                            </form>
+                            ";
+                        
+                            if (isset($_GET['banUser']) && $_GET['banUser'] == 'ban'){
+                                $userId = $_GET['userId'];
+                                $query = mysqli_query($conn, "UPDATE users SET isBanned = true WHERE id =$userId");
+                                if ($query) {                   //Assigns user to isBanned so block on line 207 can run
+                                    $user['isBanned'] = true;
+                                }
+                            }
+                        ?>
+                        
+                        
                         <?php if ($is_own_profile): ?>
                             <p class="secondary-text"><?php echo htmlspecialchars($user['email']); ?></p>
                         <?php endif; ?>
+
+                        
                     </div>
                 </div>
+
+                <?php if (!empty($user['isBanned'])): ?>
+                    <p class="msg-error">User was banned</p>
+                <?php endif; ?>
+
 
                 <?php if (!empty($user['bio'])): ?>
                     <div class="profile-bio">

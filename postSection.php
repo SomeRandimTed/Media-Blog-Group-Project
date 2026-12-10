@@ -128,6 +128,28 @@ $page_title = $thread ? htmlspecialchars($thread['title']) . ' - The Otter Side'
                     <?php endif; ?>
                 </div>
             </article>
+            
+            <!-- EDITED: if user is admin he can see button to close section 
+            button sende closePost request, if block checks if request was made, 
+            and if it was made it updates isClosed 
+            -->
+            <?php 
+                if (isset($_SESSION['username']) && isAdmin($conn, $_SESSION['username'])){
+                    if (isset($_POST['closePost'])) {
+                        $postId = $_POST['closePost'];
+                        if ($postId > 0 && $postId == $thread_id) {
+                            mysqli_query($conn, "UPDATE threads SET isClosed=1 WHERE id=$postId");
+                            header("Location: postSection.php?id=" . $thread_id);   
+                        }
+                    }
+                    echo"
+                    <form method='post'>
+                        <input type='hidden' name='closePost' value='$thread_id'>
+                        <button type='submit' class='btn-primary' style='padding: 6px 10px; font-size: 12px;'>Close Post</button>
+                    </form>
+                    ";
+                }
+            ?>
 
             <section class="comment-box-card">
                 <h3>Add a Comment</h3>
@@ -137,15 +159,30 @@ $page_title = $thread ? htmlspecialchars($thread['title']) . ' - The Otter Side'
                 <?php endif; ?>
 
                 <?php if (isset($_SESSION['user_id'])): ?>
-                    <!-- EDITED: If section is closed user won't be able to comment on it -->
-                    <?php if (isClosedPost($conn, $thread_id)): ?>
-                    <p>Section is closed.</p>
-                    <?php else: ?>
-                    <form method="POST" action="postSection.php?id=<?php echo $thread_id; ?>" class="comment-form">
-                    <textarea name="content" rows="4" placeholder="Write your reply..." required></textarea>
-                    <button type="submit" class="btn-primary">Post Comment</button>
-                    </form>
-                <?php endif; ?>
+                    <!-- EDITED: If section is closed user won't be able to comment on it 
+                    if user was banned he also won't be able to comment 
+                    -->
+                     
+                    <?php 
+                    $user_id = $_SESSION['user_id'];
+                    $query = mysqli_query($conn, "SELECT isBanned FROM users WHERE id=$user_id");
+                    $result = mysqli_fetch_assoc($query);
+                    
+                    if ($result['isBanned'] == 1){
+                        echo"<p>Your account has been baned</p>";
+                    }
+
+                    elseif (isClosedPost($conn, $thread_id)){
+                        echo"<p>Section is closed.</p>";
+                    }
+                    else{
+                        echo '
+                        <form method="POST" action="postSection.php?id=' . $thread_id . '" class="comment-form">
+                        <textarea name="content" rows="4" placeholder="Write your reply..." required></textarea>
+                        <button type="submit" class="btn-primary">Post Comment</button>
+                        </form>';
+                    }
+                ?>
                 <?php else: ?>
                     <p class="secondary-text">
                         <a href="login.php">Log in</a> or <a href="register.php">Sign up</a> to leave a comment.
