@@ -48,7 +48,15 @@ include"paginationHelpers.php";
 
         $section = $_GET['section'];
         
-        
+        echo "
+        <table style='width: 100%; margin-bottom: 12px;'>
+            <tr>
+                <td class='thread-card' style='padding: 12px; text-align: center; font-size: 18px; font-weight: bold;'>
+                    Welcome to " . $section . " Section
+                </td>
+            </tr>
+        </table>
+        ";
 
 
         //Whenever user clicks on next page button it sends Get request,
