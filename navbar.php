@@ -29,6 +29,7 @@ if (isset($_SESSION['user_id'])) {
     </form>
 
     <div class="nav-right">
+        <button type="button" id="theme-toggle-btn" class="theme-btn" onclick="toggleTheme()">Light Mode</button>
         <?php if (isset($_SESSION['user_id'])): ?>
             <a href="profile.php" class="nav-link"><?php echo htmlspecialchars($_SESSION['username']); ?></a>
             <a href="logout.php" class="nav-btn">Log Out</a>
@@ -38,3 +39,26 @@ if (isset($_SESSION['user_id'])) {
         <?php endif; ?>
     </div>
 </header>
+
+<script>
+function toggleTheme() {
+    document.body.classList.toggle("light-mode");
+    var btn = document.getElementById("theme-toggle-btn");
+
+    if (document.body.classList.contains("light-mode")) {
+        localStorage.setItem("theme", "light");
+        btn.textContent = "Dark Mode";
+    } else {
+        localStorage.setItem("theme", "dark");
+        btn.textContent = "Light Mode";
+    }
+}
+
+if (localStorage.getItem("theme") === "light") {
+    document.body.classList.add("light-mode");
+    var btn = document.getElementById("theme-toggle-btn");
+    if (btn) {
+        btn.textContent = "Dark Mode";
+    }
+}
+</script>

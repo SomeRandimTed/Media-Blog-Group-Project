@@ -877,3 +877,178 @@ textarea {
     border-color: #4ea8de;
     color: #4ea8de;
 }
+
+/* Theme toggle button */
+.theme-btn {
+    background-color: #2a2a2a;
+    color: #e4e6eb;
+    border: 1px solid #3a3a3a;
+    border-radius: 4px;
+    padding: 6px 10px;
+    font-family: Verdana, Arial, sans-serif;
+    font-size: 12px;
+    cursor: pointer;
+}
+
+.theme-btn:hover {
+    border-color: #4ea8de;
+    color: #4ea8de;
+}
+
+/* Light Mode */
+body.light-mode {
+    background-color: #f4f6f9;
+    color: #1c1e21;
+}
+
+body.light-mode a {
+    color: #1864ab;
+}
+
+body.light-mode .navbar {
+    background-color: #1d232a;
+    border-bottom-color: #2d3744;
+}
+
+body.light-mode .navbar .nav-link {
+    color: #e4e6eb;
+}
+
+body.light-mode .navbar .nav-btn {
+    color: #121212;
+}
+
+body.light-mode .nav-search input[type="text"] {
+    background-color: #12171d;
+    color: #e4e6eb;
+    border-color: #36414f;
+}
+
+body.light-mode .auth-card,
+body.light-mode .profile-card,
+body.light-mode .thread-card,
+body.light-mode .search-results-card,
+body.light-mode .post-detail-card,
+body.light-mode .comment-box-card,
+body.light-mode .ai-card,
+body.light-mode .sections-panel,
+body.light-mode .posts-panel,
+body.light-mode #MainPosts,
+body.light-mode .home-welcome-box {
+    background-color: #ffffff;
+    border-color: #d0d7de;
+}
+
+body.light-mode input[type="text"],
+body.light-mode input[type="email"],
+body.light-mode input[type="password"],
+body.light-mode textarea,
+body.light-mode .ai-select,
+body.light-mode .search-result-item,
+body.light-mode .ai-response-box {
+    background-color: #f8f9fa;
+    color: #1c1e21;
+    border-color: #cbd5e1;
+}
+
+body.light-mode .ai-response-box {
+    border-color: #1864ab;
+}
+
+body.light-mode .section-link a,
+body.light-mode #MainPosts .thread-row #title a,
+body.light-mode .home-welcome-title,
+body.light-mode .result-username {
+    color: #1c1e21;
+}
+
+body.light-mode .home-welcome-title span,
+body.light-mode .ai-response-header,
+body.light-mode .ai-db-status strong {
+    color: #1864ab;
+}
+
+body.light-mode .home-welcome-text p {
+    color: #374151;
+}
+
+body.light-mode .secondary-text,
+body.light-mode label,
+body.light-mode .comment-meta,
+body.light-mode .auth-links,
+body.light-mode .ai-history-prompt {
+    color: #57606a;
+}
+
+body.light-mode .section-badge,
+body.light-mode .ai-chip,
+body.light-mode .ai-db-status,
+body.light-mode .avatar-placeholder,
+body.light-mode .mini-avatar-placeholder {
+    background-color: #eef2f6;
+    color: #1c1e21;
+    border-color: #cbd5e1;
+}
+
+body.light-mode .avatar-placeholder,
+body.light-mode .mini-avatar-placeholder {
+    color: #1864ab;
+}
+
+body.light-mode .profile-avatar,
+body.light-mode .avatar-placeholder {
+    border-color: #ffffff;
+}
+
+body.light-mode .profile-banner,
+body.light-mode .profile-form,
+body.light-mode .post-detail-header,
+body.light-mode #title,
+body.light-mode #author,
+body.light-mode #time,
+body.light-mode .section-link {
+    border-color: #d0d7de;
+}
+
+body.light-mode .btn-primary,
+body.light-mode .renderButtons button {
+    background-color: #1d72b8;
+    color: #ffffff;
+}
+
+body.light-mode .btn-primary:hover {
+    background-color: #155a92;
+}
+
+body.light-mode .msg-success {
+    background-color: #e8f5e9;
+    border-color: #4caf50;
+    color: #1b5e20;
+}
+
+body.light-mode .msg-error {
+    background-color: #ffebee;
+    border-color: #ef5350;
+    color: #b71c1c;
+}
+
+body.light-mode .site-footer {
+    background-color: #e5ebf1;
+    border-top-color: #cbd5e1;
+    color: #475569;
+}
+
+body.light-mode .footer-brand strong {
+    color: #1c1e21;
+}
+
+body.light-mode .footer-brand p,
+body.light-mode .footer-meta {
+    color: #475569;
+}
+
+body.light-mode .footer-bottom {
+    background-color: #d8e1ea;
+    border-top-color: #cbd5e1;
+    color: #475569;
+}
