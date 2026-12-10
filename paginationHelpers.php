@@ -104,12 +104,18 @@ function renderPageBtns($conn, $section, $startDomain){
     }
 
     $totalPagesAmount = ceil($rows / 10); //last page == $totalPagesAmount
+    if($totalPagesAmount <= 1){
+        return;
+    }
 
     $currentPage = $startDomain;
     $startDomain = $currentPage;
     $endDomain = $startDomain + 2;
     if($endDomain >= $totalPagesAmount){
         $startDomain = $totalPagesAmount - 2;
+        if($startDomain < 1){
+            $startDomain = 1;
+        }
         $endDomain = $startDomain + 2;
     }
 
