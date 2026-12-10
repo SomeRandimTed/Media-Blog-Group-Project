@@ -21,19 +21,6 @@ require_once __DIR__ . '/paginationHelpers.php';
     <section class='threads-section'>
     <h3>Sections</h3>
     ";
-    //if user is admin it'll display button to create new section. If request was made it'll activate block on lines 42-57,
-    //which will display <input> for the name of the section. Finally when admin inputs the name of the section it sends request
-    //to if block on lines 60-64 that updates database
-    if(isset($_SESSION['username'])){
-        $user = $_SESSION['username'];
-        if(isAdmin($conn, $user)){
-            echo"Welcome Admin user
-            <form action='home.php'>
-            <button class='btn-primary' style='padding: 6px 10px; font-size: 12px;' name='newSection' value='new'>New Section</button>
-            </form>
-            ";
-        }
-    }
     echo "
         <table style='border: 1px solid #333333;width: 100%;height: 200px;'>
         <tr>
@@ -46,14 +33,29 @@ require_once __DIR__ . '/paginationHelpers.php';
         </tr>
         </table>
     ";
+
+    if(isset($_SESSION['username'])){
+        $user = $_SESSION['username'];
+        if(isAdmin($conn, $user)){
+            echo"Welcome Admin
+            <div style='display: flex; align-items: center; gap: 8px;'>
+            <form action='home.php' style='margin: 0;'>
+            <button class='btn-primary' style='padding: 6px 10px; font-size: 12px;' name='newSection' value='new'>New Section</button>
+            </form>";
+            if(isset($_GET['newSection']) && $_GET['newSection'] == 'new'){
+                echo"
+                <form action='home.php' style='margin: 0;'>
+                <button class='btn-primary' style='padding: 6px 10px; font-size: 12px;' name='newSection' value='0'>Cancel</button>
+                </form>
+                ";
+            }
+            echo "</div>";
+        }
+    }
     
     echo "<table style='border: 1px solid #333333;width: 100%;height: 400px;'>";
     if(isset($_GET['newSection']) && $_GET['newSection'] == 'new'){
         echo"
-        <form action='home.php'>
-        <button class='btn-primary' style='padding: 6px 10px; font-size: 12px;' name='newSection' value='0'>Cancel</button>
-        </form>
-
         <form action='home.php'>
         <tr>
         <td class='thread-card'>
