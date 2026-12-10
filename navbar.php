@@ -2,6 +2,13 @@
 if (session_status() === PHP_SESSION_NONE) {
     session_start();
 }
+// EDITED
+if (isset($_SESSION['user_id'])) {
+    $userId = $_SESSION['user_id'];
+    $banResult = mysqli_query($conn, "SELECT isBanned FROM users WHERE id=$userId");
+    
+    $userStatus = mysqli_fetch_assoc($banResult);
+}
 ?>
 <header class="navbar">
     <div class="nav-left">
@@ -10,7 +17,8 @@ if (session_status() === PHP_SESSION_NONE) {
         </a>
         <a href="home.php" class="nav-link">Home</a>
         <a href="otter_ai.php" class="nav-link">Ask Otter</a>
-        <?php if (isset($_SESSION['user_id'])): ?>
+        <!-- EDITED -->
+        <?php if (isset($_SESSION['user_id']) && $userStatus && $userStatus['isBanned'] != 1): ?> 
             <a href="create_thread.php" class="nav-btn">+ New Post</a>
         <?php endif; ?>
     </div>
