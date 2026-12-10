@@ -280,5 +280,6 @@ $page_title = $user ? htmlspecialchars($user['username']) . ' - The Otter Side' 
             </section>
         <?php endif; ?>
     </main>
+    <?php include "footer.php"; ?>
 </body>
 </html>

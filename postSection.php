@@ -222,5 +222,6 @@ $page_title = $thread ? htmlspecialchars($thread['title']) . ' - The Otter Side'
             </section>
         <?php endif; ?>
     </main>
+    <?php include "footer.php"; ?>
 </body>
 </html>

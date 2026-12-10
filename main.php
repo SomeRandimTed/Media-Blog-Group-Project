@@ -9,7 +9,6 @@ include"paginationHelpers.php";
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Document</title>
-<link rel="stylesheet" type="text/css" href="styles.css">
 <link rel="stylesheet" type="text/css" href="style.css">
 <script>
 </script>
@@ -107,5 +106,6 @@ include"paginationHelpers.php";
     }
     echo "</td></tr></table>";
     ?>
+    <?php include "footer.php"; ?>
 </body>
 </html>

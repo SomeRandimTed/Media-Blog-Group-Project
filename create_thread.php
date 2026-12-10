@@ -75,6 +75,6 @@
         <button type="submit">Publish Post</button>
 
     </form>
-
+    <?php include "footer.php"; ?>
 </body>
 </html>

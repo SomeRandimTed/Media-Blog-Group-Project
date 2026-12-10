@@ -173,5 +173,6 @@ if ($logged_in_id > 0) {
             </section>
         <?php endif; ?>
     </main>
+    <?php include "footer.php"; ?>
 </body>
 </html>
