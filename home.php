@@ -22,22 +22,33 @@ require_once __DIR__ . '/paginationHelpers.php';
     <section class='threads-section'>
     <h3>Sections</h3>
     ";
+    //if user is admin it'll display button to create new section. If request was made it'll activate block on lines 42-57,
+    //which will display <input> for the name of the section. Finally when admin inputs the name of the section it sends request
+    //to if block on lines 60-64 that updates database
     if(isset($_SESSION['username'])){
         $user = $_SESSION['username'];
         if(isAdmin($conn, $user)){
-            echo"welcome Admin
+            echo"Welcome Admin user
             <form action='home.php'>
             <button class='btn-primary' style='padding: 6px 10px; font-size: 12px;' name='newSection' value='new'>New Section</button>
             </form>
             ";
         }
-        else{
-            echo"welcome user";
-        }
     }
-
+    echo "
+        <table style='border: 1px solid #333333;width: 100%;height: 200px;'>
+        <tr>
+        <td class='thread-card' style='font-family: Segoe UI, Arial, sans-serif; font-size: 20px; line-height: 1.6; text-align: center;'>
+        Welcome to The Otter Side, a community where you can share your opinions, 
+        explore different topics. Start your own discussions, 
+        comment on posts, and exchange ideas with members. We strive to create 
+        a safe and welcoming space for everyone, so please be kind and respectful.
+        </td>
+        </tr>
+        </table>
+    ";
     
-    echo "<table>";
+    echo "<table style='border: 1px solid #333333;width: 100%;height: 400px;'>";
     if(isset($_GET['newSection']) && $_GET['newSection'] == 'new'){
         echo"
         <form action='home.php'>
@@ -67,6 +78,8 @@ require_once __DIR__ . '/paginationHelpers.php';
             header('Location: home.php');
         }
     }
+    
+    //Displays all existing sections, if user is admin it'll display button to delete section. If delete section request was made it'll activate if block line 62-69
     while($row = mysqli_fetch_assoc($result)){
         $index = $row['section']; 
         $sectionId = $row['id'];

@@ -97,7 +97,7 @@ include"paginationHelpers.php";
             
             $startPage = 1; //default starting value for renderPageBtns;
             
-            $result = mysqli_query($conn, $query);      //creating object $result
+            $result = mysqli_query($conn, $query);     
             
             $postPerPage = 0;
         

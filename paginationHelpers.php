@@ -11,7 +11,7 @@ function renderPosts($conn, $query){ //displays posts based on particular sectio
         }
     }
     
-    $result = mysqli_query($conn, $query);      //creating object $result
+    $result = mysqli_query($conn, $query);  
 
     if(mysqli_num_rows($result) == 0){
         echo " <center>
@@ -33,24 +33,25 @@ function renderPosts($conn, $query){ //displays posts based on particular sectio
                 ";
         
         while($row = mysqli_fetch_assoc($result)){  
-            //each call of mysqli_fetch_assoc() reads Next row from database as an associative array
             
             if ($postPerPage < 10) {
             $username = $row['username'];
             $id = $row['id'];
             $title = $row['title'];
+            $createdAt = date('M j, Y, g:i A', strtotime($row['created_at']));
 
 
 
 
             if(isset($_SESSION['username'])){ //This block creates buttons to close post only for admin users otherwise for guests or regular user there's no such option
+            //close post request goes into block on lines 4-12
                 $user = $_SESSION['username'];
                 if(isAdmin($conn, $user)){
                     echo "
                         <tr class='thread-row thread-card'>
                         <td id='author' class='secondary-text'><a href='profile.php?user=$username'>" . $username . 
                         "</td> <td id='title'><strong><h4><a href='postSection.php?id=$id'>" . $title . 
-                        "</a></h4></strong></td> <td id='time' class='secondary-text'>" . $row['created_at'] . 
+                        "</a></h4></strong></td> <td id='time' class='secondary-text'>" . $createdAt . 
                         "</td><td><form method='post'><input type='hidden' name='closePost' value='$id'><button type='submit' class='btn-primary' style='padding: 6px 10px; font-size: 12px;'>Close Post</button></form></td>
                         </tr>
                 ";
@@ -60,7 +61,7 @@ function renderPosts($conn, $query){ //displays posts based on particular sectio
                         <tr class='thread-row thread-card'>
                         <td id='author' class='secondary-text'><a href='profile.php?user=$username'>" . $username . 
                         "</td> <td id='title'><strong><h4><a href='postSection.php?id=$id'>" . $title . 
-                        "</a></h4></strong></td> <td id='time' class='secondary-text'>" . $row['created_at'] . "</td>
+                        "</a></h4></strong></td> <td id='time' class='secondary-text'>" . $createdAt . "</td>
                         </tr>
                 ";
                 }
@@ -70,7 +71,7 @@ function renderPosts($conn, $query){ //displays posts based on particular sectio
                         <tr class='thread-row thread-card'>
                         <td id='author' class='secondary-text'><a href='profile.php?user=$username'>" . $username . 
                         "</td> <td id='title'><strong><h4><a href='postSection.php?id=$id'>" . $title . 
-                        "</a></h4></strong></td> <td id='time' class='secondary-text'>" . $row['created_at'] . "</td>
+                        "</a></h4></strong></td> <td id='time' class='secondary-text'>" . $createdAt . "</td>
                         </tr>
                 ";
             }            
@@ -109,13 +110,10 @@ function renderPageBtns($conn, $section, $startDomain){
     $endDomain = $startDomain + 2;
     if($endDomain >= $totalPagesAmount){
         $startDomain = $totalPagesAmount - 2;
-        if($startDomain < 1){
-            $startDomain = 1;
-        }
         $endDomain = $startDomain + 2;
     }
 
-        // Keep three consecutive page numbers visible, shifting the range back at the end.
+
         if($currentPage == 1){
             echo"
             <center>
@@ -215,12 +213,14 @@ function isAdmin($conn, $username){ //returns true if user is admin
     return mysqli_num_rows($result) > 0;
 }
 
-function isClosedPost($conn, $id){ //returns true if user is admin
+function isClosedPost($conn, $id){ //returns true if user is post was closed
     $query = "SELECT id FROM threads WHERE isClosed=1 AND id='$id'";
     $result = mysqli_query($conn, $query);
     
     return mysqli_num_rows($result) > 0;
 }
+
+
 
 ?>
 
