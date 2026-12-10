@@ -4,8 +4,11 @@
             <strong>The Otter Side</strong>
             <p>A community forum to discuss games, movies, news, and everyday topics.</p>
         </div>
+
+        <img src="images/the-otter-side-banner.svg" alt="Otter mascot" class="footer-otter">
+
         <div class="footer-meta">
-            <span>Built by Jose, Tadii &amp; Nol</span>
+            <span>Built by Jose, Tadii &amp; Nolawi</span>
             <span>CSC 350 &middot; Web Development Project</span>
         </div>
     </div>
