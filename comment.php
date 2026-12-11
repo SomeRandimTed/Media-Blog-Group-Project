@@ -1,4 +1,4 @@
-
+\\
 <?php
 session_start();
 
@@ -13,6 +13,14 @@ $thread_id = $_GET['thread_id'] ?? '';
 
 if (!is_numeric($thread_id) || $thread_id < 1) {
     die("Invalid thread.");
+}
+
+// Get parent comment ID (if replying)
+$parent_comment_id = $_GET['parent_comment_id'] ?? '';
+
+if ($parent_comment_id !== '' &&
+    (!is_numeric($parent_comment_id) || $parent_comment_id < 1)) {
+    die("Invalid comment.");
 }
 ?>
 
@@ -75,15 +83,22 @@ if (!is_numeric($thread_id) || $thread_id < 1) {
         }
     </style>
 </head>
+
 <body>
 
 <div class="form-container">
 
-    <h1>Write a Comment</h1>
+    <h1>
+        <?php
+        echo $parent_comment_id === ''
+            ? 'Write a Comment'
+            : 'Write a Reply';
+        ?>
+    </h1>
 
-    <form action="submit_comment.php" method="POST">
-
-        <label>Your Comment:</label>
+<form action="submit_comment.php" method="POST">
+        
+        <label>Your Message:</label>
         <br>
 
         <textarea name="content" required></textarea>
@@ -91,9 +106,18 @@ if (!is_numeric($thread_id) || $thread_id < 1) {
         <br><br>
 
         <input type="hidden" name="thread_id"
-               value="<?php echo $thread_id; ?>">
+               value="<?php echo htmlspecialchars($thread_id); ?>">
 
-        <button type="submit">Post Comment</button>
+        <input type="hidden" name="parent_comment_id"
+               value="<?php echo htmlspecialchars($parent_comment_id); ?>">
+
+        <button type="submit">
+            <?php
+            echo $parent_comment_id === ''
+                ? 'Post Comment'
+                : 'Post Reply';
+            ?>
+        </button>
 
     </form>
 
