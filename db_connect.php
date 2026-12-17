@@ -2,7 +2,7 @@
 $host = "localhost";
 $user = "root";
 $pass = "";
-$dbname = "ideahub";
+$dbname = "media_blog";
 
 $conn = mysqli_connect($host, $user, $pass, $dbname);
 

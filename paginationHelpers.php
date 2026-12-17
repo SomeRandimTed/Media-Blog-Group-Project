@@ -1,7 +1,7 @@
 <?php
 function renderPosts($conn, $query){ //displays posts based on particular section
 
-    if(isset($_POST['closePost']) && isset($_SESSION['username'])){
+    if(isset($_POST['closePost']) && isset($_SESSION['username'])){ //Closes post
         $user = $_SESSION['username'];
         if(isAdmin($conn, $user)){
             $postId = $_POST['closePost'];
@@ -23,7 +23,7 @@ function renderPosts($conn, $query){ //displays posts based on particular sectio
                 </center>"
                 ;
     }
-    else{
+    else{       //Starts here
         
         $postPerPage = 0;
           
@@ -34,7 +34,7 @@ function renderPosts($conn, $query){ //displays posts based on particular sectio
         
         while($row = mysqli_fetch_assoc($result)){  
             
-            if ($postPerPage < 10) {
+            if ($postPerPage < 10) {    //always true
             $username = $row['username'];
             $id = $row['id'];
             $title = $row['title'];
@@ -43,38 +43,38 @@ function renderPosts($conn, $query){ //displays posts based on particular sectio
 
 
 
-            if(isset($_SESSION['username'])){ //This block creates buttons to close post only for admin users otherwise for guests or regular user there's no such option
-            //close post request goes into block on lines 4-12
-                $user = $_SESSION['username'];
-                if(isAdmin($conn, $user)){
-                    echo "
-                        <tr class='thread-row thread-card'>
-                        <td id='author' class='secondary-text'><a href='profile.php?user=$username'>" . $username . 
-                        "</td> <td id='title'><strong><h4><a href='postSection.php?id=$id'>" . $title . 
-                        "</a></h4></strong></td> <td id='time' class='secondary-text'>" . $createdAt . 
-                        "</td><td><form method='post'><input type='hidden' name='closePost' value='$id'><button type='submit' class='btn-primary' style='padding: 6px 10px; font-size: 12px;'>Close Post</button></form></td>
-                        </tr>
-                ";
+                if(isset($_SESSION['username'])){ //This block creates buttons to close post only for admin users otherwise for guests or regular user there's no such option
+                //close post request goes into block on lines 4-12
+                    $user = $_SESSION['username'];
+                    if(isAdmin($conn, $user)){
+                        echo "
+                            <tr class='thread-row thread-card'>
+                            <td id='author' class='secondary-text'><a href='profile.php?user=$username'>" . $username . 
+                            "</td> <td id='title'><strong><h4><a href='postSection.php?id=$id'>" . $title . 
+                            "</a></h4></strong></td> <td id='time' class='secondary-text'>" . $createdAt . 
+                            "</td><td><form method='post'><input type='hidden' name='closePost' value='$id'><button type='submit' class='btn-primary' style='padding: 6px 10px; font-size: 12px;'>Close Post</button></form></td>
+                            </tr>
+                    ";
+                    }
+                    else{
+                        echo "
+                            <tr class='thread-row thread-card'>
+                            <td id='author' class='secondary-text'><a href='profile.php?user=$username'>" . $username . 
+                            "</td> <td id='title'><strong><h4><a href='postSection.php?id=$id'>" . $title . 
+                            "</a></h4></strong></td> <td id='time' class='secondary-text'>" . $createdAt . "</td>
+                            </tr>
+                    ";
+                    }
                 }
-                else{
+                else{ //if user is a guest it still displays posts
                     echo "
-                        <tr class='thread-row thread-card'>
-                        <td id='author' class='secondary-text'><a href='profile.php?user=$username'>" . $username . 
-                        "</td> <td id='title'><strong><h4><a href='postSection.php?id=$id'>" . $title . 
-                        "</a></h4></strong></td> <td id='time' class='secondary-text'>" . $createdAt . "</td>
-                        </tr>
-                ";
-                }
-            }
-            else{
-                echo "
-                        <tr class='thread-row thread-card'>
-                        <td id='author' class='secondary-text'><a href='profile.php?user=$username'>" . $username . 
-                        "</td> <td id='title'><strong><h4><a href='postSection.php?id=$id'>" . $title . 
-                        "</a></h4></strong></td> <td id='time' class='secondary-text'>" . $createdAt . "</td>
-                        </tr>
-                ";
-            }            
+                            <tr class='thread-row thread-card'>
+                            <td id='author' class='secondary-text'><a href='profile.php?user=$username'>" . $username . 
+                            "</td> <td id='title'><strong><h4><a href='postSection.php?id=$id'>" . $title . 
+                            "</a></h4></strong></td> <td id='time' class='secondary-text'>" . $createdAt . "</td>
+                            </tr>
+                    ";
+                }            
             
             }
             else{
@@ -104,9 +104,9 @@ function renderPageBtns($conn, $section, $startDomain){
     }
 
     $totalPagesAmount = ceil($rows / 10); //last page == $totalPagesAmount
-    if($totalPagesAmount <= 1){
-        return;
-    }
+    // if($totalPagesAmount <= 1){         //doesn't d
+    //     return;
+    // }
 
     $currentPage = $startDomain;
     $startDomain = $currentPage;

@@ -52,7 +52,7 @@ include"paginationHelpers.php";
         <table style='width: 100%; margin-bottom: 12px;'>
             <tr>
                 <td class='thread-card' style='padding: 12px; text-align: center; font-size: 18px; font-weight: bold;'>
-                    Welcome to " . $section . " Section
+                    Welcome to " . $section . "
                 </td>
             </tr>
         </table>

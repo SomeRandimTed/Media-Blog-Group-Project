@@ -14,12 +14,22 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
     if (mysqli_num_rows($check_result) > 0) {
         $error_message = "Username or email is already in use. Please choose another one.";
     } else {
-        $sql = "INSERT INTO users (username, email, password) VALUES ('$username', '$email', '$password')";
-        if (mysqli_query($conn, $sql)) {
-            header("Location: login.php");
-            exit();
-        } else {
-            $error_message = "Registration failed. Please try again.";
+        $is_admin = 0;
+        // The first account named admin is granted administrator access
+        if (strtolower($username) == 'admin') { 
+            $is_admin = 1;
+        }
+
+        if ($error_message == "") {
+            $sql = "INSERT INTO users (username, email, password, isAdmin)
+                    VALUES ('$username', '$email', '$password', $is_admin)";
+
+            if (mysqli_query($conn, $sql)) {
+                header("Location: login.php");
+                exit();
+            } else {
+                $error_message = "Registration failed. Please try again.";
+            }
         }
     }
 }

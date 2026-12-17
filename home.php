@@ -20,7 +20,7 @@ require_once __DIR__ . '/paginationHelpers.php';
     echo"
     <main class='container home-layout'>
     <section class='threads-section'>
-    <h3>Sections</h3>
+    <h3>Topics</h3>
     ";
     //if user is admin it'll display button to create new section. If request was made it'll activate block on lines 42-57,
     //which will display <input> for the name of the section. Finally when admin inputs the name of the section it sends request
@@ -28,8 +28,7 @@ require_once __DIR__ . '/paginationHelpers.php';
     if(isset($_SESSION['username'])){
         $user = $_SESSION['username'];
         if(isAdmin($conn, $user)){
-            echo"Welcome Admin user
-            <form action='home.php' style='margin: 8px 0 10px 0;'>
+            echo"<form action='home.php' style='margin: 8px 0 10px 0;'>
             <button class='btn-primary' style='padding: 6px 10px; font-size: 12px;' name='newSection' value='new'>New Section</button>
             </form>
             ";
@@ -97,8 +96,10 @@ require_once __DIR__ . '/paginationHelpers.php';
     echo"
     </table>
     </section>
-
-    <section class='home-welcome-box'>
+    <table class='home-welcome-column'>
+        <tr>
+            <td>
+        <section class='home-welcome-box'>
         <div class='home-welcome-text'>
             <h1 class='home-welcome-title'>The Otter <span>Side</span></h1>
             <p>
@@ -109,7 +110,10 @@ require_once __DIR__ . '/paginationHelpers.php';
             </p>
         </div>
         <img src='images/the-otter-side-vertical.svg' alt='The Otter Side Mascot' class='home-otter-vertical'>
-    </section>
+        </section>
+            </td>
+        </tr>
+    </table>
     </main>
     ";
     ?>

@@ -5,6 +5,7 @@ CREATE TABLE users (
     id INT AUTO_INCREMENT PRIMARY KEY,
     username VARCHAR(50) NOT NULL UNIQUE,
     isAdmin BOOLEAN DEFAULT false,
+    isBanned BOOLEAN DEFAULT false,
     email VARCHAR(100) NOT NULL UNIQUE,
     password VARCHAR(255) NOT NULL,
     bio TEXT DEFAULT NULL,
@@ -47,8 +48,12 @@ CREATE TABLE comments (
     user_id INT NOT NULL,
     content TEXT NOT NULL,
     created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+    parent_comment_id INT DEFAULT NULL,
     FOREIGN KEY (thread_id) REFERENCES threads(id) ON DELETE CASCADE,
-    FOREIGN KEY (user_id) REFERENCES users(id) ON DELETE CASCADE
+    FOREIGN KEY (user_id) REFERENCES users(id) ON DELETE CASCADE,
+    FOREIGN KEY (parent_comment_id) REFERENCES comments(id) ON DELETE CASCADE
 );
 
 INSERT INTO sections (section) VALUES ('General'), ('News'), ('Movies'), ('Games');
+
+-- INSERT INTO users (username) IF NOT EXISTS VALUES ('admin');

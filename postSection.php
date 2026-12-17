@@ -12,6 +12,26 @@ if (isset($_GET['id'])) {
 }
 
 $error_message = "";
+$is_banned = false;
+
+if (isset($_SESSION['user_id'])) {
+    $current_user_id = (int)$_SESSION['user_id'];
+    $ban_result = mysqli_query(
+        $conn,
+        "SELECT isBanned FROM users WHERE id = $current_user_id LIMIT 1"
+    );
+
+    if (!$ban_result) {
+        die("Unable to check account status.");
+    }
+
+    $user_status = mysqli_fetch_assoc($ban_result);
+    if (!$user_status) {
+        die("User account not found.");
+    }
+
+    $is_banned = $user_status['isBanned'] == 1;
+}
 
 if ($_SERVER["REQUEST_METHOD"] == "POST" && $thread_id > 0) {
     if (!isset($_SESSION['user_id'])) {
@@ -20,7 +40,11 @@ if ($_SERVER["REQUEST_METHOD"] == "POST" && $thread_id > 0) {
     }
 
     $comment_text = trim($_POST['content'] ?? '');
-    if ($comment_text === '') {
+    if ($is_banned) {
+        $error_message = "Your account has been banned.";
+    } elseif (isClosedPost($conn, $thread_id)) {
+        $error_message = "This post is closed and cannot accept new comments.";
+    } elseif ($comment_text === '') {
         $error_message = "Comment cannot be empty.";
     } else {
         $safe_content = mysqli_real_escape_string($conn, $comment_text);
@@ -40,6 +64,7 @@ if ($_SERVER["REQUEST_METHOD"] == "POST" && $thread_id > 0) {
 
 $thread = null;
 $comments_result = null;
+$is_closed = false;
 
 if ($thread_id > 0) {
     // Edited by Nolawi: Added threads.user_id
@@ -58,6 +83,7 @@ if ($thread_id > 0) {
 
     if ($thread_result && mysqli_num_rows($thread_result) === 1) {
         $thread = mysqli_fetch_assoc($thread_result);
+        $is_closed = isClosedPost($conn, $thread_id);
 
         // Edited by Nolawi: Retrieve comment owner ID for delete permissions.
         $comments_sql = "SELECT comments.id, comments.user_id, comments.content, comments.created_at,
@@ -243,19 +269,10 @@ $page_title = $thread
 
                     <!-- Existing check for banned users and closed posts -->
                     <?php
-                        $user_id = (int)$_SESSION['user_id'];
-
-                        $query = mysqli_query(
-                            $conn,
-                            "SELECT isBanned FROM users WHERE id=$user_id"
-                        );
-
-                        $result = mysqli_fetch_assoc($query);
-
-                        if ($result['isBanned'] == 1) {
+                        if ($is_banned) {
                             echo "<p>Your account has been banned.</p>";
-                        } elseif (isClosedPost($conn, $thread_id)) {
-                            echo "<p>Section is closed.</p>";
+                        } elseif ($is_closed) {
+                            echo "<p>This post is closed and cannot accept new comments.</p>";
                         } else {
                             echo '
                             <form method="POST"
@@ -275,8 +292,12 @@ $page_title = $thread
 
                 <?php else: ?>
                     <p class="secondary-text">
-                        <a href="login.php">Log in</a> or
-                        <a href="register.php">Sign up</a> to leave a comment.
+                        <?php if ($is_closed): ?>
+                            This post is closed and cannot accept new comments.
+                        <?php else: ?>
+                            <a href="login.php">Log in</a> or
+                            <a href="register.php">Sign up</a> to leave a comment.
+                        <?php endif; ?>
                     </p>
                 <?php endif; ?>
             </section>
@@ -344,7 +365,7 @@ $page_title = $thread
                             <?php endif; ?>
 
                             <!-- Changed by Nolawi so users can reply to comments -->
-                            <?php if (isset($_SESSION['user_id'])): ?>
+                            <?php if (isset($_SESSION['user_id']) && !$is_closed && !$is_banned): ?>
                                 <a href="comment.php?thread_id=<?php echo $thread_id; ?>&parent_comment_id=<?php echo $comment['id']; ?>">
                                     Reply
                                 </a>
@@ -408,7 +429,11 @@ $page_title = $thread
 
                 <?php else: ?>
                     <p class="secondary-text">
-                        No comments yet. Be the first to reply.
+                        <?php if ($is_closed): ?>
+                            No comments yet.
+                        <?php else: ?>
+                            No comments yet. Be the first to reply.
+                        <?php endif; ?>
                     </p>
                 <?php endif; ?>
             </section>

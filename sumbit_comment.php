@@ -18,11 +18,50 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST') {
         die("Invalid comment.");
     }
 
+    if ($parent_comment_id !== '') {
+        if (!is_numeric($parent_comment_id) || $parent_comment_id < 1) {
+            die("Invalid parent comment.");
+        }
+
+        $parent_comment_id = (int)$parent_comment_id;
+        $ban_result = mysqli_query(
+            $conn,
+            "SELECT isBanned FROM users WHERE id = $user_id LIMIT 1"
+        );
+
+        if (!$ban_result) {
+            die("Unable to check account status.");
+        }
+
+        $user_status = mysqli_fetch_assoc($ban_result);
+        if (!$user_status) {
+            die("User account not found.");
+        }
+
+        if ($user_status['isBanned'] == 1) {
+            die("Your account has been banned and cannot reply.");
+        }
+    }
+
+    $thread_result = mysqli_query(
+        $conn,
+        "SELECT isClosed FROM threads WHERE id = $thread_id LIMIT 1"
+    );
+    if (!$thread_result) {
+        die("Unable to verify whether this post is open.");
+    }
+
+    $thread = mysqli_fetch_assoc($thread_result);
+    if (!$thread) {
+        die("Invalid thread.");
+    }
+    if ((bool)$thread['isClosed']) {
+        die("This post is closed and cannot accept new comments.");
+    }
+
     $content = mysqli_real_escape_string($conn, $content);
 
     if ($parent_comment_id !== '') {
-        $parent_comment_id = (int)$parent_comment_id;
-
         // Check that the parent comment belongs to this post
         $check = mysqli_query($conn,
             "SELECT id FROM comments
