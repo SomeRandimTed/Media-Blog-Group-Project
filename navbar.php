@@ -23,8 +23,8 @@ if (isset($_SESSION['user_id'])) {
         <?php endif; ?>
     </div>
 
-    <form action="profile.php" method="GET" class="nav-search">
-        <input type="text" name="user" placeholder="Search user..." required>
+    <form action="search.php" method="GET" class="nav-search">
+        <input type="text" name="q" placeholder="Search posts or users..." required>
         <button type="submit">Search</button>
     </form>
 
