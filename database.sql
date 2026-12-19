@@ -1,5 +1,5 @@
--- CREATE DATABASE IF NOT EXISTS ideahub;
--- USE ideahub;
+CREATE DATABASE IF NOT EXISTS media_blog;
+USE media_blog;
 
 CREATE TABLE users (
     id INT AUTO_INCREMENT PRIMARY KEY,
